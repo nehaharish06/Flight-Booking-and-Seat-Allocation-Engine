@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Flight Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- 🔷 BOOKING STATUS -->
+<div class="card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold">Booking Status Report</h5>
+
+        <input type="text" id="searchInput"
+               class="form-control search-box"
+               placeholder="Search booking, user, flight...">
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle" id="bookingTable">
+            <thead class="table-light">
+            <tr>
+                <th>BOOKING</th>
+                <th>USER</th>
+                <th>FLIGHT</th>
+                <th>ROUTE</th>
+                <th>SEATS</th>
+                <th>STATUS</th>
+                <th>REASON</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td class="fw-semibold">{{ b.booking_id }}</td>
+                <td>{{ b.user_id }}</td>
+                <td>{{ b.flight_id }}</td>
+                <td>{{ b.route }}</td>
+                <td>{{ b.seats_booked }}</td>
+
+                <td>
+                    {% if b.status == "CONFIRMED" %}
+                        <span class="badge badge-confirmed px-3 py-2">CONFIRMED</span>
+                    {% elif b.status == "WAITLIST" %}
+                        <span class="badge badge-waitlist px-3 py-2">WAITLIST</span>
+                    {% else %}
+                        <span class="badge badge-rejected px-3 py-2">REJECTED</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if b.status == "CONFIRMED" %}
+                        Seats confirmed
+                    {% elif b.status == "WAITLIST" %}
+                        Requested seats exceed availability
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+            {% for i in invalids %}
+            <tr>
+                <td class="fw-semibold">{{ i.booking_id }}</td>
+                <td>{{ i.user_id }}</td>
+                <td>{{ i.flight_id }}</td>
+                <td>{{ i.route }}</td>
+                <td>{{ i.seats_booked }}</td>
+
+                <td>
+                    <span class="badge badge-rejected px-3 py-2">REJECTED</span>
+                </td>
+
+                <td>{{ i.reason }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 🔷 FLIGHT SUMMARY -->
+<div class="card p-4">
+    <h5 class="fw-bold mb-3">Flight Seat Summary</h5>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+            <tr>
+                <th>FLIGHT</th>
+                <th>AIRLINE</th>
+                <th>ROUTE</th>
+                <th>CAPACITY</th>
+                <th>CONFIRMED</th>
+                <th>REMAINING</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for s in summary %}
+            <tr>
+                <td class="fw-semibold">{{ s.flight_id }}</td>
+                <td>{{ s.airline }}</td>
+                <td>{{ s.source }} → {{ s.destination }}</td>
+                <td>{{ s.seat_capacity }}</td>
+                <td>{{ s.seats_booked }}</td>
+
+                <td>
+                    {% if s.remaining_seats < 20 %}
+                        <span class="text-danger fw-semibold">
+                            {{ s.remaining_seats }}
+                        </span>
+                    {% else %}
+                        {{ s.remaining_seats }}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

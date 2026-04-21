@@ -1,0 +1,29 @@
+body {
+    background-color: #f5f7fa;
+}
+
+.card {
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.badge-confirmed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge-waitlist {
+    background-color: #ffeeba;
+    color: #856404;
+}
+
+.badge-rejected {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.search-box {
+    max-width: 300px;
+    font-size: 14px;
+    padding: 6px 10px;
+}
